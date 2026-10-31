@@ -921,27 +921,22 @@
       },
       "SocialCards": {
         "instagram": {
-          "tagline": "Tägliche Updates",
           "description": "Folgen Sie QMAX Realty, um Fotos von Immobilien, neue Angebote und herausragende Häuser weltweit zu sehen.",
           "cta_text": "Folgen Sie uns"
         },
         "facebook": {
-          "tagline": "Neues aus der Community",
           "description": "Werden Sie Teil unserer Community und erhalten Sie Einblicke in den Immobilienmarkt, lokale Tipps und exklusive Immobilienangebote.",
           "cta_text": "Seite „Gefällt mir“"
         },
         "tiktok": {
-          "tagline": "Kurze Immobilienvideos",
           "description": "Kurze, spannende Immobilienvideos und Einblicke hinter die Kulissen von unserem Maklerteam.",
           "cta_text": "Folgen"
         },
         "telegram": {
-          "tagline": "Sofortige Aktualisierungen",
           "description": "Erhalten Sie sofort Benachrichtigungen über neue Immobilienangebote, Preisänderungen und Marktnachrichten.",
           "cta_text": "Dem Kanal beitreten"
         },
         "whatsapp": {
-          "tagline": "Support rund um die Uhr",
           "description": "Direkter Kontakt für Immobilienanfragen, Besichtigungstermine sowie Unterstützung beim Kauf oder bei der Anmietung.",
           "cta_text": "Schreiben Sie uns eine Nachricht"
         }

@@ -842,27 +842,22 @@
       },
       "SocialCards": {
         "instagram": {
-          "tagline": "Daily updates",
           "description": "Follow QMAX Realty for property photos, new listings, and standout homes worldwide.",
           "cta_text": "Follow Us"
         },
         "facebook": {
-          "tagline": "Community updates",
           "description": "Join our community for market insights, local tips, and exclusive property announcements.",
           "cta_text": "Like Page"
         },
         "tiktok": {
-          "tagline": "Short property clips",
           "description": "Quick, engaging property clips and behind-the-scenes moments from our listing team.",
           "cta_text": "Follow"
         },
         "telegram": {
-          "tagline": "Instant updates",
           "description": "Get instant notifications about new property listings, price changes, and market news.",
           "cta_text": "Join Channel"
         },
         "whatsapp": {
-          "tagline": "24/7 support",
           "description": "Direct communication for property inquiries, viewing requests, and buying or renting support.",
           "cta_text": "Message Us"
         }

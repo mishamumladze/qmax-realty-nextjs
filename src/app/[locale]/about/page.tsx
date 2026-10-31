@@ -59,19 +59,20 @@ export default async function AboutPage() {
       {/* Hero — brand gradient band */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800
-          to-brand-800 text-white"
+        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
+          bg-gradient-to-br text-white"
       >
         {/* decorative glows */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"/>
+          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20 lg:py-24">
-
-          <h1 id="about-hero-heading" className="mt-5 text-h1 font-bold text-balance">
+          <h1 id="about-hero-heading" className="text-h1 mt-5 font-bold text-balance">
             {t("Hero.title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-brand-50/90 md:text-lg">
+          <p
+            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
+          >
             {t("Hero.subtitle")}
           </p>
         </div>
@@ -108,16 +109,19 @@ export default async function AboutPage() {
                 dark:border-gray-700 dark:bg-gray-800/95"
             >
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
-                  bg-brand-50 dark:bg-brand-900/40"
+                className="bg-brand-50 dark:bg-brand-900/40 flex h-10 w-10 shrink-0 items-center
+                  justify-center rounded-xl"
               >
                 <BadgeCheck
-                  className="h-5 w-5 text-brand-700 dark:text-brand-300"
+                  className="text-brand-700 dark:text-brand-300 h-5 w-5"
                   aria-hidden="true"
                 />
               </span>
               <span>
-                <span className="block text-lg leading-none font-extrabold text-gray-900 dark:text-white">
+                <span
+                  className="block text-lg leading-none font-extrabold text-gray-900
+                    dark:text-white"
+                >
                   15+
                 </span>
                 <span className="mt-1 block text-xs font-medium text-gray-600 dark:text-gray-300">
@@ -129,23 +133,20 @@ export default async function AboutPage() {
 
           {/* Copy */}
           <div>
-            <span
-              className="inline-flex items-center gap-2 rounded-full border border-brand-200
-                bg-brand-50 px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-800 uppercase
-                dark:border-brand-800 dark:bg-brand-900/40 dark:text-brand-200"
-            >
-              QMAX Realty
-            </span>
             <h2
               id="about-story-heading"
-              className="mt-4 text-h2 font-bold text-gray-900 text-balance dark:text-white"
+              className="text-h2 mt-4 font-bold text-balance text-gray-900 dark:text-white"
             >
               {t("Story.title")}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {t("Story.p1")}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {t("Story.p2")}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -153,13 +154,13 @@ export default async function AboutPage() {
                 label={t("Buttons.browse")}
                 href="/listings"
                 size="lg"
-                className="w-full min-h-[44px] sm:w-auto"
+                className="min-h-[44px] w-full sm:w-auto"
               />
               <SecondaryButton
                 label={t("Buttons.get_in_touch")}
                 href="/contact"
                 size="lg"
-                className="w-full min-h-[44px] sm:w-auto"
+                className="min-h-[44px] w-full sm:w-auto"
               />
             </div>
           </div>
@@ -185,19 +186,22 @@ export default async function AboutPage() {
                 <div
                   key={stat.labelKey}
                   className="rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm
-                    transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-lg
+                    transition-all duration-200 hover:shadow-lg motion-safe:hover:-translate-y-0.5
                     dark:border-gray-600 dark:bg-gray-700/40"
                 >
                   <div
-                    className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl
-                      bg-brand-50 dark:bg-brand-900/40"
+                    className="bg-brand-50 dark:bg-brand-900/40 mx-auto mb-3 flex h-12 w-12
+                      items-center justify-center rounded-xl"
                   >
                     <Icon
-                      className="h-5 w-5 text-brand-700 dark:text-brand-300"
+                      className="text-brand-700 dark:text-brand-300 h-5 w-5"
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="text-3xl font-extrabold text-brand-700 md:text-4xl dark:text-brand-300">
+                  <p
+                    className="text-brand-700 dark:text-brand-300 text-3xl font-extrabold
+                      md:text-4xl"
+                  >
                     {stat.value}
                   </p>
                   <p className="mt-1 text-sm font-medium text-gray-600 dark:text-gray-300">
@@ -217,20 +221,15 @@ export default async function AboutPage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
-            <span
-              className="inline-flex items-center gap-2 rounded-full border border-brand-200
-                bg-brand-50 px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-800 uppercase
-                dark:border-brand-800 dark:bg-brand-900/40 dark:text-brand-200"
-            >
-              QMAX Realty
-            </span>
             <h2
               id="about-services-heading"
-              className="mt-4 text-h2 font-bold text-gray-900 text-balance dark:text-white"
+              className="text-h2 mt-4 font-bold text-balance text-gray-900 dark:text-white"
             >
               {t("WhatWeDo.title")}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {t("WhatWeDo.subtitle")}
             </p>
           </div>
@@ -240,16 +239,16 @@ export default async function AboutPage() {
               return (
                 <div
                   key={service.slug}
-                  className="flex flex-col rounded-2xl border border-gray-100 bg-white p-6
-                    text-left shadow-sm transition-all duration-200 motion-safe:hover:-translate-y-0.5
-                    hover:shadow-lg dark:border-gray-700 dark:bg-gray-800"
+                  className="flex flex-col rounded-2xl border border-gray-100 bg-white p-6 text-left
+                    shadow-sm transition-all duration-200 hover:shadow-lg
+                    motion-safe:hover:-translate-y-0.5 dark:border-gray-700 dark:bg-gray-800"
                 >
                   <div
-                    className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50
-                      dark:bg-brand-900/40"
+                    className="bg-brand-50 dark:bg-brand-900/40 mb-4 flex h-12 w-12 items-center
+                      justify-center rounded-xl"
                   >
                     <Icon
-                      className="h-5 w-5 text-brand-700 dark:text-brand-300"
+                      className="text-brand-700 dark:text-brand-300 h-5 w-5"
                       aria-hidden="true"
                     />
                   </div>
@@ -274,20 +273,15 @@ export default async function AboutPage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
-            <span
-              className="inline-flex items-center gap-2 rounded-full border border-brand-200
-                bg-white px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-800 uppercase
-                dark:border-gray-700 dark:bg-gray-800 dark:text-brand-200"
-            >
-              QMAX Realty
-            </span>
             <h2
               id="about-why-heading"
-              className="mt-4 text-h2 font-bold text-gray-900 text-balance dark:text-white"
+              className="text-h2 mt-4 font-bold text-balance text-gray-900 dark:text-white"
             >
               {t("WhyChoose.title")}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {t("WhyChoose.subtitle")}
             </p>
           </div>
@@ -297,22 +291,25 @@ export default async function AboutPage() {
               return (
                 <div
                   key={reason.slug}
-                  className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all
-                    duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-lg
+                  className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm
+                    transition-all duration-200 hover:shadow-lg motion-safe:hover:-translate-y-0.5
                     dark:border-gray-600 dark:bg-gray-700/40"
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-11 w-11 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <Icon
-                        className="h-5 w-5 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-5 w-5"
                         aria-hidden="true"
                       />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base leading-snug font-semibold text-gray-900 sm:text-lg dark:text-white">
+                      <h3
+                        className="text-base leading-snug font-semibold text-gray-900 sm:text-lg
+                          dark:text-white"
+                      >
                         {t(`WhyUs.${reason.slug}.title`)}
                       </h3>
                       <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
@@ -334,25 +331,28 @@ export default async function AboutPage() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
-            className="relative overflow-hidden rounded-3xl border border-brand-700 bg-brand-800 px-6
-              py-10 shadow-xl sm:px-10 md:p-14"
+            className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
+              px-6 py-10 shadow-xl sm:px-10 md:p-14"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl"/>
-              <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl"/>
+              <div
+                className="bg-brand-500/20 absolute -top-20 -right-20 h-72 w-72 rounded-full
+                  blur-3xl"
+              />
+              <div
+                className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-emerald-400/10
+                  blur-3xl"
+              />
             </div>
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_auto]">
               <div>
-                <span
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25
-                    bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-50 uppercase"
+                <h2
+                  id="about-cta-heading"
+                  className="text-h2 mt-4 font-bold text-balance text-white"
                 >
-                  QMAX Realty
-                </span>
-                <h2 id="about-cta-heading" className="mt-4 text-h2 font-bold text-white text-balance">
                   {t("ReadyCta.title")}
                 </h2>
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-brand-50/85 md:text-lg">
+                <p className="text-brand-50/85 mt-3 max-w-xl text-base leading-relaxed md:text-lg">
                   {t("ReadyCta.subtitle")}
                 </p>
               </div>
@@ -361,18 +361,16 @@ export default async function AboutPage() {
                   label={t("Buttons.whatsapp")}
                   href={CONTACT_INFO.whatsapp.href}
                   size="lg"
-                  className="w-full min-h-[44px] border-white sm:w-auto lg:w-full"
-                  icon={
-                    <Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20}/>
-                  }
+                  className="min-h-[44px] w-full border-white sm:w-auto lg:w-full"
+                  icon={<Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20} />}
                 />
                 <Button
                   variant="tertiary"
                   size="lg"
                   href="/contact"
                   label={t("Buttons.contact")}
-                  className="w-full min-h-[44px] border-2 border-white/30 sm:w-auto lg:w-full"
-                  icon={<ArrowRight className="h-5 w-5" aria-hidden="true"/>}
+                  className="min-h-[44px] w-full border-2 border-white/30 sm:w-auto lg:w-full"
+                  icon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
                 />
               </div>
             </div>

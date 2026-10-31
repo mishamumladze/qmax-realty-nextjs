@@ -34,7 +34,6 @@ export const SOCIAL_MEDIAS = [
     key: "instagram",
     name: "Instagram",
     handle: "@qmax_realestate",
-    tagline: "Daily updates",
     description:
       "Follow QMAX Realty for property photos, new listings, and standout homes worldwide.",
     cta_text: "Follow Us",
@@ -46,7 +45,6 @@ export const SOCIAL_MEDIAS = [
     key: "facebook",
     name: "Facebook",
     handle: "QMAXRealty",
-    tagline: "Community updates",
     description:
       "Join our community for market insights, local tips, and exclusive property announcements.",
     cta_text: "Like Page",
@@ -58,7 +56,6 @@ export const SOCIAL_MEDIAS = [
     key: "tiktok",
     name: "TikTok",
     handle: "@qmax_realty",
-    tagline: "Short property clips",
     description:
       "Quick, engaging property clips and behind-the-scenes moments from our listing team.",
     cta_text: "Follow",
@@ -70,7 +67,6 @@ export const SOCIAL_MEDIAS = [
     key: "telegram",
     name: "Telegram",
     handle: "@QMAX_Realty",
-    tagline: "Instant updates",
     description:
       "Get instant notifications about new property listings, price changes, and market news.",
     cta_text: "Join Channel",
@@ -82,7 +78,6 @@ export const SOCIAL_MEDIAS = [
     key: "whatsapp",
     name: "WhatsApp",
     handle: CONTACT_INFO.phone.display,
-    tagline: "24/7 support",
     description:
       "Direct communication for property inquiries, viewing requests, and buying or renting support.",
     cta_text: "Message Us",

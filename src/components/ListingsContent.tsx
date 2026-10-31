@@ -285,7 +285,18 @@ export default function ListingsContent({
       maxPrice,
       sortBy,
     };
-  }, [searchTerm, typeFilter, offerFilter, countryFilter, cityFilter, bedroomsFilter, bathroomsFilter, minPrice, maxPrice, sortBy]);
+  }, [
+    searchTerm,
+    typeFilter,
+    offerFilter,
+    countryFilter,
+    cityFilter,
+    bedroomsFilter,
+    bathroomsFilter,
+    minPrice,
+    maxPrice,
+    sortBy,
+  ]);
 
   const syncUrl = useCallback(() => {
     const s = stateRef.current;
@@ -314,7 +325,18 @@ export default function ListingsContent({
       return;
     }
     syncUrl();
-  }, [typeFilter, offerFilter, countryFilter, cityFilter, bedroomsFilter, bathroomsFilter, minPrice, maxPrice, sortBy, syncUrl]);
+  }, [
+    typeFilter,
+    offerFilter,
+    countryFilter,
+    cityFilter,
+    bedroomsFilter,
+    bathroomsFilter,
+    minPrice,
+    maxPrice,
+    sortBy,
+    syncUrl,
+  ]);
 
   // Debounced sync for search input (~400ms)
   useEffect(() => {
@@ -410,18 +432,19 @@ export default function ListingsContent({
       {/* Hero Banner */}
       <header
         aria-labelledby="listings-hero-heading"
-        className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800
-          to-brand-800 text-white"
+        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
+          bg-gradient-to-br text-white"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"/>
+          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20">
-
-          <h1 id="listings-hero-heading" className="mt-5 text-h1 font-bold text-balance">
+          <h1 id="listings-hero-heading" className="text-h1 mt-5 font-bold text-balance">
             {t("Hero.title")}
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-brand-50/90 md:text-lg">
+          <p
+            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
+          >
             {t("Hero.subtitle")}
           </p>
           <div className="relative mx-auto mt-8 max-w-xl">
@@ -456,7 +479,7 @@ export default function ListingsContent({
                     hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700
                     dark:hover:text-white"
                 >
-                  <X className="h-5 w-5" aria-hidden="true"/>
+                  <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -474,7 +497,7 @@ export default function ListingsContent({
             {/* Type Filter Tabs */}
             <div
               className="scrollbar-hide -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0
-                sm:pb-0 sm:px-0"
+                sm:px-0 sm:pb-0"
               aria-label={t("Filters.Aria.type_filter")}
             >
               <h3 className="sr-only">{t("Filters.Aria.type_filter")}</h3>
@@ -501,7 +524,7 @@ export default function ListingsContent({
                     }`}
                     aria-pressed={isActive}
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true"/>
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                     {label}
                     <span
                       className={`ml-1 rounded-full px-1.5 py-0.5 text-xs font-semibold ${
@@ -518,7 +541,7 @@ export default function ListingsContent({
             </div>
 
             {/* Modal Trigger & Sort */}
-            <div className="flex flex-col gap-2 sm:flex-row sm:flex-shrink-0 sm:items-center">
+            <div className="flex flex-col gap-2 sm:flex-shrink-0 sm:flex-row sm:items-center">
               <button
                 ref={filtersButtonRef}
                 type="button"
@@ -529,7 +552,7 @@ export default function ListingsContent({
                   items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm
                   font-semibold transition-colors duration-200 sm:w-auto"
               >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true"/>
+                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                 {t("Sort.Filters.title")}
                 {activeModalFiltersCount > 0 && (
                   <span
@@ -558,12 +581,12 @@ export default function ListingsContent({
                     focus:outline-none sm:w-auto dark:border-gray-700 dark:bg-gray-800
                     dark:text-white"
                 >
-                <option value="default">{t("Sort.Filters.revelance")}</option>
-                <option value="price-asc">{t("Sort.Filters.price_asc")}</option>
-                <option value="price-desc">{t("Sort.Filters.price_desc")}</option>
-                <option value="sqmt-asc">{t("Sort.Filters.sqmt_asc")}</option>
-                <option value="sqmt-desc">{t("Sort.Filters.sqmt_desc")}</option>
-              </select>
+                  <option value="default">{t("Sort.Filters.revelance")}</option>
+                  <option value="price-asc">{t("Sort.Filters.price_asc")}</option>
+                  <option value="price-desc">{t("Sort.Filters.price_desc")}</option>
+                  <option value="sqmt-asc">{t("Sort.Filters.sqmt_asc")}</option>
+                  <option value="sqmt-desc">{t("Sort.Filters.sqmt_desc")}</option>
+                </select>
               </div>
             </div>
           </div>
@@ -579,7 +602,10 @@ export default function ListingsContent({
               >
                 {t("Filters.Labels.active")}
               </h3>
-              <div className="scrollbar-hide flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-1">
+              <div
+                className="scrollbar-hide flex min-w-0 flex-1 items-center gap-2 overflow-x-auto
+                  py-1"
+              >
                 {searchTerm && (
                   <span
                     className="bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300
@@ -593,7 +619,7 @@ export default function ListingsContent({
                         min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_search")}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -606,10 +632,11 @@ export default function ListingsContent({
                     {t("Filters.Labels.offer_chip", { offer: offerFilter })}
                     <button
                       onClick={() => setOfferFilter("all")}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_offer")}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -622,10 +649,11 @@ export default function ListingsContent({
                     {countryFilter}
                     <button
                       onClick={() => setCountryFilter("")}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_item", { item: countryFilter })}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -638,10 +666,11 @@ export default function ListingsContent({
                     {cityFilter}
                     <button
                       onClick={() => setCityFilter("")}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_item", { item: cityFilter })}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -654,10 +683,11 @@ export default function ListingsContent({
                     {t("Filters.Labels.beds_chip", { n: bedroomsFilter })}
                     <button
                       onClick={() => setBedroomsFilter(0)}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_bedrooms")}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -670,10 +700,11 @@ export default function ListingsContent({
                     {t("Filters.Labels.baths_chip", { n: bathroomsFilter })}
                     <button
                       onClick={() => setBathroomsFilter(0)}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_bathrooms")}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -690,10 +721,11 @@ export default function ListingsContent({
                         setMinPrice("");
                         setMaxPrice("");
                       }}
-                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full p-1"
+                      className="hover:text-brand-900 dark:hover:text-brand-100 -m-1 flex min-h-11
+                        min-w-11 shrink-0 items-center justify-center rounded-full p-1"
                       aria-label={t("Filters.Aria.remove_price")}
                     >
-                      <X className="h-4 w-4" aria-hidden="true"/>
+                      <X className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 )}
@@ -719,7 +751,7 @@ export default function ListingsContent({
           aria-modal="true"
           aria-label={t("Filters.Aria.open")}
         >
-          <div className="fixed inset-0 bg-black/50 transition-opacity" onClick={closeModal}/>
+          <div className="fixed inset-0 bg-black/50 transition-opacity" onClick={closeModal} />
           <div className="relative flex min-h-full items-center justify-center p-4 pb-20 md:pb-4">
             <div
               ref={modalRef}
@@ -732,7 +764,7 @@ export default function ListingsContent({
                   dark:border-gray-700"
               >
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="text-brand-600 h-5 w-5" aria-hidden="true"/>
+                  <SlidersHorizontal className="text-brand-600 h-5 w-5" aria-hidden="true" />
                   <h2 className="text-lg font-bold text-gray-800 dark:text-white">
                     {t("Filters.Labels.filter_properties")}
                   </h2>
@@ -744,7 +776,7 @@ export default function ListingsContent({
                     rounded-lg p-2 text-gray-600 hover:text-gray-800 dark:hover:text-gray-200"
                   aria-label={t("Filters.Aria.close")}
                 >
-                  <X className="h-5 w-5" aria-hidden="true"/>
+                  <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -755,7 +787,7 @@ export default function ListingsContent({
                     className="mb-2 block text-xs font-semibold tracking-wide text-gray-600
                       uppercase dark:text-gray-400"
                   >
-                    <Tag className="text-brand-500 mr-1 inline-block h-3.5 w-3.5 align-text-top"/>
+                    <Tag className="text-brand-500 mr-1 inline-block h-3.5 w-3.5 align-text-top" />
                     {t("Filters.Labels.availability")}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -779,7 +811,7 @@ export default function ListingsContent({
                               dark:hover:bg-gray-700`
                         }`}
                       >
-                        <Icon className="h-4 w-4" aria-hidden="true"/>
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                         {label}
                       </button>
                     ))}
@@ -818,7 +850,7 @@ export default function ListingsContent({
                               dark:hover:bg-gray-700`
                         }`}
                       >
-                        <Icon className="h-4 w-4" aria-hidden="true"/>
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                         {label}
                       </button>
                     ))}
@@ -958,10 +990,13 @@ export default function ListingsContent({
                       type="button"
                       onClick={() => applyPresetPrice("u200")}
                       aria-pressed={draftMinPrice === "" && draftMaxPrice === "200000"}
-                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold
+                      transition-colors ${
                         draftMinPrice === "" && draftMaxPrice === "200000"
-                          ? `border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500`
-                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
+                          ? `border-brand-600 bg-brand-600 dark:border-brand-500 dark:bg-brand-500
+                            text-white`
+                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300
+                            text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
                       }`}
                     >
                       {t("Filters.Presets.under_200k")}
@@ -970,10 +1005,13 @@ export default function ListingsContent({
                       type="button"
                       onClick={() => applyPresetPrice("200-400")}
                       aria-pressed={draftMinPrice === "200000" && draftMaxPrice === "400000"}
-                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold
+                      transition-colors ${
                         draftMinPrice === "200000" && draftMaxPrice === "400000"
-                          ? `border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500`
-                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
+                          ? `border-brand-600 bg-brand-600 dark:border-brand-500 dark:bg-brand-500
+                            text-white`
+                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300
+                            text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
                       }`}
                     >
                       {t("Filters.Presets.r_200_400")}
@@ -982,10 +1020,13 @@ export default function ListingsContent({
                       type="button"
                       onClick={() => applyPresetPrice("400-600")}
                       aria-pressed={draftMinPrice === "400000" && draftMaxPrice === "600000"}
-                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold
+                      transition-colors ${
                         draftMinPrice === "400000" && draftMaxPrice === "600000"
-                          ? `border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500`
-                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
+                          ? `border-brand-600 bg-brand-600 dark:border-brand-500 dark:bg-brand-500
+                            text-white`
+                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300
+                            text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
                       }`}
                     >
                       {t("Filters.Presets.r_400_600")}
@@ -994,10 +1035,13 @@ export default function ListingsContent({
                       type="button"
                       onClick={() => applyPresetPrice("600p")}
                       aria-pressed={draftMinPrice === "600000" && draftMaxPrice === ""}
-                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[44px] rounded-full border px-3 py-1.5 text-xs font-semibold
+                      transition-colors ${
                         draftMinPrice === "600000" && draftMaxPrice === ""
-                          ? `border-brand-600 bg-brand-600 text-white dark:border-brand-500 dark:bg-brand-500`
-                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300 text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
+                          ? `border-brand-600 bg-brand-600 dark:border-brand-500 dark:bg-brand-500
+                            text-white`
+                          : `hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:border-brand-300
+                            text-brand-700 dark:text-brand-300 border-gray-200 dark:border-gray-700`
                       }`}
                     >
                       {t("Filters.Presets.over_600k")}
@@ -1014,7 +1058,9 @@ export default function ListingsContent({
                         border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 focus:ring-2
                         focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                     />
-                    <span className="text-gray-600 dark:text-gray-400" aria-hidden="true">–</span>
+                    <span className="text-gray-600 dark:text-gray-400" aria-hidden="true">
+                      –
+                    </span>
                     <input
                       type="number"
                       value={draftMaxPrice}
@@ -1040,17 +1086,17 @@ export default function ListingsContent({
                     font-medium text-gray-500 hover:text-gray-700 dark:text-gray-400
                     dark:hover:text-gray-200"
                 >
-                  <RotateCcw className="h-4 w-4" aria-hidden="true"/>
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
                   {t("Filters.Labels.clear_all")}
                 </button>
                 <button
                   type="button"
                   onClick={applyModalFilters}
                   className="bg-brand-600 hover:bg-brand-700 inline-flex min-h-[44px] w-full flex-1
-                    cursor-pointer items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm
-                    font-semibold text-white transition-colors duration-200"
+                    cursor-pointer items-center justify-center gap-1.5 rounded-lg px-6 py-2.5
+                    text-sm font-semibold text-white transition-colors duration-200"
                 >
-                  <Check className="h-4 w-4" aria-hidden="true"/>
+                  <Check className="h-4 w-4" aria-hidden="true" />
                   {t("Filters.Labels.apply")}
                 </button>
               </div>
@@ -1086,7 +1132,7 @@ export default function ListingsContent({
               aria-live="polite"
             >
               {Array.from({ length: 6 }).map((_, i) => (
-                <PropertyCardSkeleton key={i}/>
+                <PropertyCardSkeleton key={i} />
               ))}
             </div>
           ) : filteredProperties.length > 0 ? (
@@ -1103,9 +1149,8 @@ export default function ListingsContent({
                   <article
                     key={property.id}
                     className="flex flex-col overflow-hidden rounded-2xl border border-gray-100
-                      bg-white shadow-sm transition-all duration-200
-                      motion-safe:hover:-translate-y-0.5 hover:shadow-xl dark:border-gray-600
-                      dark:bg-gray-700/40"
+                      bg-white shadow-sm transition-all duration-200 hover:shadow-xl
+                      motion-safe:hover:-translate-y-0.5 dark:border-gray-600 dark:bg-gray-700/40"
                   >
                     <div className="relative h-52 w-full flex-shrink-0 md:h-56">
                       <Image
@@ -1121,9 +1166,9 @@ export default function ListingsContent({
                           gap-1 truncate rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm"
                       >
                         {isHouse ? (
-                          <HomeIcon className="h-3 w-3 shrink-0" aria-hidden="true"/>
+                          <HomeIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
                         ) : (
-                          <Building2 className="h-3 w-3 shrink-0" aria-hidden="true"/>
+                          <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
                         )}
                         <span className="truncate">
                           {isHouse ? t("Card.house") : t("Card.apartment")}
@@ -1161,18 +1206,27 @@ export default function ListingsContent({
                     </div>
 
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="mb-1 line-clamp-2 text-lg leading-snug font-bold text-gray-900 dark:text-white">
+                      <h3
+                        className="mb-1 line-clamp-2 text-lg leading-snug font-bold text-gray-900
+                          dark:text-white"
+                      >
                         {title}
                       </h3>
-                      <p className="mb-4 flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
-                        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true"/>
+                      <p
+                        className="mb-4 flex items-center gap-1 text-sm text-gray-500
+                          dark:text-gray-400"
+                      >
+                        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span className="truncate">
                           {property.neighborhood ? `${property.neighborhood}, ` : ""}
                           {city}
                         </span>
                       </p>
 
-                      <div className="mt-auto mb-5 grid grid-cols-3 gap-2 text-sm text-gray-600 dark:text-gray-300">
+                      <div
+                        className="mt-auto mb-5 grid grid-cols-3 gap-2 text-sm text-gray-600
+                          dark:text-gray-300"
+                      >
                         <div className="flex items-center gap-1.5 text-sm whitespace-nowrap">
                           <DoorOpen
                             className="text-brand-500 h-4 w-4 shrink-0"
@@ -1184,7 +1238,7 @@ export default function ListingsContent({
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 text-sm whitespace-nowrap">
-                          <Bed className="text-brand-500 h-4 w-4 shrink-0" aria-hidden="true"/>
+                          <Bed className="text-brand-500 h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>
                             {property.bedrooms || 0}{" "}
                             {(property.bedrooms || 0) === 1 ? t("Card.bed") : t("Card.beds")}
@@ -1260,7 +1314,7 @@ export default function ListingsContent({
                     cursor-pointer items-center justify-center rounded-lg px-6 py-2.5 text-sm
                     font-semibold text-white transition-colors duration-200 sm:w-auto"
                 >
-                  <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true"/>
+                  <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
                   {t("Results.clear_all_filters")}
                 </button>
                 <TrackedWhatsAppAnchor
@@ -1269,11 +1323,11 @@ export default function ListingsContent({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-brand-600 text-brand-700 hover:bg-brand-50
-                    dark:border-brand-400 dark:text-brand-300 dark:hover:bg-brand-900/30
-                    inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg
-                    border bg-white px-6 py-2.5 text-sm font-semibold transition-colors
-                    duration-200 sm:w-auto dark:bg-transparent"
+                  className="border-brand-600 text-brand-700 hover:bg-brand-50 dark:border-brand-400
+                    dark:text-brand-300 dark:hover:bg-brand-900/30 inline-flex min-h-[44px] w-full
+                    items-center justify-center gap-1.5 rounded-lg border bg-white px-6 py-2.5
+                    text-sm font-semibold transition-colors duration-200 sm:w-auto
+                    dark:bg-transparent"
                 >
                   <Image
                     src="/img/Logos/si-whatsapp.svg"
@@ -1303,7 +1357,9 @@ export default function ListingsContent({
             >
               {t("WhyUs.title")}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-3 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {t("WhyUs.subtitle")}
             </p>
           </div>
@@ -1339,15 +1395,15 @@ export default function ListingsContent({
                 <div
                   key={idx}
                   className="rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm
-                    transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:shadow-lg
+                    transition-all duration-200 hover:shadow-lg motion-safe:hover:-translate-y-0.5
                     dark:border-gray-700 dark:bg-gray-800"
                 >
                   <div
-                    className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl
-                      bg-brand-50 dark:bg-brand-900/40"
+                    className="bg-brand-50 dark:bg-brand-900/40 mx-auto mb-4 flex h-12 w-12
+                      items-center justify-center rounded-xl"
                   >
                     <Icon
-                      className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                      className="text-brand-700 dark:text-brand-300 h-6 w-6"
                       aria-hidden="true"
                     />
                   </div>
@@ -1355,8 +1411,8 @@ export default function ListingsContent({
                     {item.title}
                     {item.hasStar && (
                       <Star
-                        className="ml-1 inline-block h-4 w-4 align-text-bottom text-brand-700
-                          dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 ml-1 inline-block h-4 w-4
+                          align-text-bottom"
                         aria-hidden="true"
                       />
                     )}
@@ -1378,27 +1434,23 @@ export default function ListingsContent({
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
-            className="relative overflow-hidden rounded-3xl border border-brand-700 bg-brand-800
+            className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
               px-6 py-10 shadow-xl sm:px-10 md:p-14"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"/>
+              <div
+                className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"
+              />
             </div>
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_auto]">
               <div>
-                <span
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25
-                    bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-50 uppercase"
-                >
-                  QMAX Realty
-                </span>
                 <h2
                   id="listings-cta-heading"
-                  className="mt-4 text-h2 font-bold text-balance text-white"
+                  className="text-h2 mt-4 font-bold text-balance text-white"
                 >
                   {t("ContactBanner.title")}
                 </h2>
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-brand-50/85 md:text-lg">
+                <p className="text-brand-50/85 mt-3 max-w-xl text-base leading-relaxed md:text-lg">
                   {t("ContactBanner.description")}
                 </p>
               </div>

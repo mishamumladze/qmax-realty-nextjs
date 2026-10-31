@@ -908,27 +908,22 @@
       },
       "SocialCards": {
         "instagram": {
-          "tagline": "Günlük güncellemeler",
           "description": "QMAX Realty’yi takip ederek dünya çapındaki emlak fotoğraflarına, yeni ilanlara ve öne çıkan evlere göz atın.",
           "cta_text": "Bizi Takip Edin"
         },
         "facebook": {
-          "tagline": "Topluluk haberleri",
           "description": "Piyasa analizleri, yerel ipuçları ve özel emlak duyuruları için topluluğumuza katılın.",
           "cta_text": "Sayfayı Beğen"
         },
         "tiktok": {
-          "tagline": "Kısa emlak videoları",
           "description": "Emlak listeleme ekibimizden hazırlanan kısa, ilgi çekici emlak videoları ve kamera arkası görüntüleri.",
           "cta_text": "Takip et"
         },
         "telegram": {
-          "tagline": "Anlık güncellemeler",
           "description": "Yeni emlak ilanları, fiyat değişiklikleri ve piyasa haberleri hakkında anında bildirimler alın.",
           "cta_text": "Kanal'a katıl"
         },
         "whatsapp": {
-          "tagline": "7/24 destek",
           "description": "Gayrimenkul ile ilgili sorular, ev gezme talepleri ve satın alma ya da kiralama konusunda destek için doğrudan iletişim.",
           "cta_text": "Bize Mesaj Gönderin"
         }
