@@ -6,6 +6,7 @@ import { PrimaryButton, PrimaryButtonRounded } from "@/components/ui/Buttons";
 import { TrackedWhatsAppButton } from "@/components/TrackedWhatsApp";
 import { CONTACT_INFO } from "@/config/contact";
 import { routing } from "@/i18n/routing";
+import { Section } from "@/components/ui/Section";
 
 import {
   Home,
@@ -96,7 +97,7 @@ export default async function HomePage() {
       {/* Hero Section — image-based */}
       <section
         aria-labelledby="home-hero-heading"
-        className="relative h-[62svh] w-full md:h-[72vh]"
+        className="relative h-[62svh] w-full md:-mt-16 md:h-[72vh]"
       >
         <div className="relative h-full w-full">
           <Image
@@ -167,11 +168,7 @@ export default async function HomePage() {
       <PropertiesCarousel properties={properties} />
 
       {/* Why Choose Us Section — gray band */}
-      <section
-        aria-labelledby="why-us-heading"
-        className="border-y border-gray-100 bg-gray-50 py-12 md:py-20 dark:border-gray-700
-          dark:bg-gray-800"
-      >
+      <Section aria-labelledby="why-us-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
             <h2
@@ -260,13 +257,10 @@ export default async function HomePage() {
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Quick Contact CTA Banner */}
-      <section
-        aria-labelledby="home-cta-heading"
-        className="bg-white py-12 md:py-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="home-cta-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
             className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
@@ -308,7 +302,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

@@ -5,6 +5,8 @@ import { PrimaryButton } from "@/components/ui/Buttons";
 import { CONTACT_INFO } from "@/config/contact";
 import ContactForm from "@/components/ContactForm";
 import OfficeMap from "@/components/OfficeMap";
+import { Hero } from "@/components/ui/Hero";
+import { Section } from "@/components/ui/Section";
 import { TrackedWhatsAppAnchor, TrackedWhatsAppButton } from "@/components/TrackedWhatsApp";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,37 +33,21 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       {/* Hero — unified with About */}
-      <section
-        aria-labelledby="contact-hero-heading"
-        className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800
-          to-brand-800 text-white"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"/>
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20 lg:py-24">
-
-          <h1 id="contact-hero-heading" className="mt-5 text-h1 font-bold text-balance">
-            {t("Hero.title")}
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-brand-50/90 md:text-lg">
-            {t("Hero.subtitle")}
-          </p>
-        </div>
-      </section>
+      <Hero
+        headingId="contact-hero-heading"
+        title={t("Hero.title")}
+        subtitle={t("Hero.subtitle")}
+      />
 
       {/* Main — info sidebar + form */}
-      <section
-        aria-labelledby="contact-info-heading"
-        className="bg-white py-12 md:py-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="contact-info-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 id="contact-info-heading" className="sr-only">
             {t("Hero.title")}
           </h2>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-12">
             {/* Contact Info sidebar */}
-            <div className="lg:col-span-1 lg:sticky lg:top-24 lg:self-start">
+            <div className="lg:sticky lg:top-24 lg:col-span-1 lg:self-start">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
                 {/* Email */}
                 <div
@@ -70,11 +56,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <Mail
-                        className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-6 w-6"
                         aria-hidden="true"
                       />
                     </div>
@@ -85,8 +71,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       <a
                         href={CONTACT_INFO.email.href}
                         aria-label={`${t("Channels.email")}: ${CONTACT_INFO.email.display}`}
-                        className="inline-flex min-h-[44px] items-center text-brand-700
-                          hover:underline dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px]
+                          items-center hover:underline"
                       >
                         {CONTACT_INFO.email.display}
                       </a>
@@ -101,11 +87,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <Phone
-                        className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-6 w-6"
                         aria-hidden="true"
                       />
                     </div>
@@ -116,8 +102,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       <a
                         href={CONTACT_INFO.phone.href}
                         aria-label={`${t("Channels.phone")}: ${CONTACT_INFO.phone.display}`}
-                        className="inline-flex min-h-[44px] items-center text-brand-700
-                          hover:underline dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px]
+                          items-center hover:underline"
                       >
                         {CONTACT_INFO.phone.display}
                       </a>
@@ -132,11 +118,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <MessageCircle
-                        className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-6 w-6"
                         aria-hidden="true"
                       />
                     </div>
@@ -149,8 +135,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t("Channels.whatsapp")}: ${CONTACT_INFO.phone.display}`}
-                        className="inline-flex min-h-[44px] items-center text-brand-700
-                          hover:underline dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px]
+                          items-center hover:underline"
                       >
                         {CONTACT_INFO.phone.display}
                       </TrackedWhatsAppAnchor>
@@ -168,11 +154,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <Send
-                        className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-6 w-6"
                         aria-hidden="true"
                       />
                     </div>
@@ -185,8 +171,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${CONTACT_INFO.telegram.display}: ${CONTACT_INFO.telegram.href}`}
-                        className="inline-flex min-h-[44px] items-center text-brand-700
-                          hover:underline dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px]
+                          items-center hover:underline"
                       >
                         t.me/qmaxrealty
                       </a>
@@ -196,16 +182,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
                 {/* Office */}
                 <div
-                  className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm
-                    dark:border-gray-700 dark:bg-gray-800 sm:col-span-2 lg:col-span-1"
+                  className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:col-span-2
+                    lg:col-span-1 dark:border-gray-700 dark:bg-gray-800"
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                        bg-brand-50 dark:bg-brand-900/40"
+                      className="bg-brand-50 dark:bg-brand-900/40 flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl"
                     >
                       <MapPin
-                        className="h-6 w-6 text-brand-700 dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 h-6 w-6"
                         aria-hidden="true"
                       />
                     </div>
@@ -218,8 +204,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t("Channels.office")}: ${CONTACT_INFO.address.display}`}
-                        className="inline-flex min-h-[44px] items-center text-brand-700
-                          hover:underline dark:text-brand-300"
+                        className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px]
+                          items-center hover:underline"
                       >
                         {CONTACT_INFO.address.display}
                       </a>
@@ -230,8 +216,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
               {/* WhatsApp CTA card */}
               <div
-                className="mt-4 rounded-2xl border border-brand-200 bg-brand-50 p-6
-                  dark:border-brand-800 dark:bg-brand-900/40"
+                className="border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-brand-900/40
+                  mt-4 rounded-2xl border p-6"
               >
                 <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                   {t("WhatsappCard.title")}
@@ -244,39 +230,37 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   label={t("WhatsappCard.btn")}
                   href={CONTACT_INFO.whatsapp.href}
                   size="lg"
-                  className="w-full min-h-[44px] sm:w-auto"
-                  icon={<MessageCircle className="h-4 w-4" aria-hidden="true"/>}
+                  className="min-h-[44px] w-full sm:w-auto"
+                  icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
                 />
               </div>
             </div>
 
             {/* Contact Form */}
             <div className="lg:col-span-2">
-              <ContactForm initialSubject={subject}/>
+              <ContactForm initialSubject={subject} />
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Map — gray band */}
-      <section
-        aria-labelledby="contact-map-heading"
-        className="border-y border-gray-100 bg-gray-50 pb-12 md:pb-20 dark:border-gray-700
-          dark:bg-gray-800"
-      >
+      <Section aria-labelledby="contact-map-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 md:pt-20">
           <div className="mb-6 max-w-2xl md:mb-8">
             <h2
               id="contact-map-heading"
-              className="text-h2 font-bold text-gray-900 text-balance dark:text-white"
+              className="text-h2 font-bold text-balance text-gray-900 dark:text-white"
             >
               {t("Channels.office")}
             </h2>
-            <p className="mt-2 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300">
+            <p
+              className="mt-2 text-base leading-relaxed text-gray-600 md:text-lg dark:text-gray-300"
+            >
               {CONTACT_INFO.address.display}
             </p>
           </div>
-          <OfficeMap title={CONTACT_INFO.address.display}/>
+          <OfficeMap title={CONTACT_INFO.address.display} />
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-gray-500 dark:text-gray-400">
               {CONTACT_INFO.address.display}
@@ -285,41 +269,37 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               href={CONTACT_INFO.address.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold
-                text-brand-700 hover:underline dark:text-brand-300"
+              className="text-brand-700 dark:text-brand-300 inline-flex min-h-[44px] items-center
+                gap-1 text-sm font-semibold hover:underline"
             >
-              <MapPin className="h-4 w-4" aria-hidden="true"/>
+              <MapPin className="h-4 w-4" aria-hidden="true" />
               {tFooter("map_directions")}
             </a>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* CTA — brand-800 card like About */}
-      <section
-        aria-labelledby="contact-cta-heading"
-        className="bg-white py-12 md:py-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="contact-cta-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
-            className="relative overflow-hidden rounded-3xl border border-brand-700 bg-brand-800
+            className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
               px-6 py-10 shadow-xl sm:px-10 md:p-14"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"/>
+              <div
+                className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/10 blur-3xl"
+              />
             </div>
             <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_auto]">
               <div>
-                <span
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25
-                    bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.18em] text-brand-50 uppercase"
+                <h2
+                  id="contact-cta-heading"
+                  className="text-h2 mt-4 font-bold text-balance text-white"
                 >
-                  QMAX Realty
-                </span>
-                <h2 id="contact-cta-heading" className="mt-4 text-h2 font-bold text-white text-balance">
                   {t("ReadyCta.title")}
                 </h2>
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-brand-50/85 md:text-lg">
+                <p className="text-brand-50/85 mt-3 max-w-xl text-base leading-relaxed md:text-lg">
                   {t("ReadyCta.subtitle")}
                 </p>
               </div>
@@ -328,20 +308,20 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   label={t("Buttons.browse")}
                   href="/listings"
                   size="lg"
-                  className="w-full min-h-[44px] sm:w-auto lg:w-full"
+                  className="min-h-[44px] w-full sm:w-auto lg:w-full"
                 />
                 <TrackedWhatsAppButton
                   variant="secondary"
                   label={t("Buttons.whatsapp")}
                   href={CONTACT_INFO.whatsapp.href}
                   size="lg"
-                  className="w-full min-h-[44px] border-white sm:w-auto lg:w-full"
+                  className="min-h-[44px] w-full border-white sm:w-auto lg:w-full"
                 />
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

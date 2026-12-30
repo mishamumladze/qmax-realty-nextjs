@@ -6,6 +6,7 @@ import DocumentsContent from "@/components/DocumentsContent";
 import { Button, SecondaryButton } from "@/components/ui/Buttons";
 import { CONTACT_INFO } from "@/config/contact";
 import { routing } from "@/i18n/routing";
+import { Hero } from "@/components/ui/Hero";
 
 const BASE_URL = "https://qmax-realty.vercel.app";
 
@@ -51,34 +52,21 @@ export default async function DocumentsPage() {
 
   return (
     <>
-      <section
-        aria-labelledby="documents-hero-heading"
-        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
-          bg-gradient-to-br text-white"
+      <Hero
+        headingId="documents-hero-heading"
+        title={t("Hero.title")}
+        subtitle={t("Hero.subtitle")}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"/>
+        <div className="mt-8 flex justify-center">
+          <SecondaryButton
+            label={t("Hero.whatsapp")}
+            href={CONTACT_INFO.whatsapp.href}
+            size="lg"
+            className="min-h-[44px] border-white"
+            icon={<Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20} />}
+          />
         </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20">
-          <h1 id="documents-hero-heading" className="text-h1 font-bold text-balance">
-            {t("Hero.title")}
-          </h1>
-          <p
-            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
-          >
-            {t("Hero.subtitle")}
-          </p>
-          <div className="mt-8 flex justify-center">
-            <SecondaryButton
-              label={t("Hero.whatsapp")}
-              href={CONTACT_INFO.whatsapp.href}
-              size="lg"
-              className="min-h-[44px] border-white"
-              icon={<Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20}/>}
-            />
-          </div>
-        </div>
-      </section>
+      </Hero>
 
       <section
         aria-labelledby="documents-services-heading"
@@ -88,7 +76,7 @@ export default async function DocumentsPage() {
           <h2 id="documents-services-heading" className="sr-only">
             {t("Tabs.aria_label")}
           </h2>
-          <DocumentsContent/>
+          <DocumentsContent />
         </div>
       </section>
 
@@ -124,7 +112,7 @@ export default async function DocumentsPage() {
                   href={CONTACT_INFO.whatsapp.href}
                   size="lg"
                   className="min-h-[44px] border-white sm:w-auto"
-                  icon={<Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20}/>}
+                  icon={<Image src="/img/Logos/si-whatsapp.svg" alt="" width={20} height={20} />}
                 />
                 <Button
                   variant="tertiary"
@@ -132,7 +120,7 @@ export default async function DocumentsPage() {
                   href="/contact"
                   label={t("Cta.contact")}
                   className="min-h-[44px] border-2 border-white/30 sm:w-auto"
-                  icon={<ArrowRight className="h-5 w-5" aria-hidden="true"/>}
+                  icon={<ArrowRight className="h-5 w-5" aria-hidden="true" />}
                 />
               </div>
             </div>

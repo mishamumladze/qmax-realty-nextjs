@@ -33,6 +33,8 @@ import { CONTACT_INFO } from "@/config/contact";
 import { PropertyCardSkeleton } from "@/components/ui/Skeleton";
 import { trackEvent } from "@/lib/analytics";
 import { TrackedWhatsAppAnchor } from "@/components/TrackedWhatsApp";
+import { Hero } from "@/components/ui/Hero";
+import { Section } from "@/components/ui/Section";
 
 interface ListingsContentProps {
   initialProperties: Property[];
@@ -430,67 +432,50 @@ export default function ListingsContent({
   return (
     <>
       {/* Hero Banner */}
-      <header
-        aria-labelledby="listings-hero-heading"
-        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
-          bg-gradient-to-br text-white"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20">
-          <h1 id="listings-hero-heading" className="text-h1 mt-5 font-bold text-balance">
-            {t("Hero.title")}
-          </h1>
-          <p
-            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
-          >
-            {t("Hero.subtitle")}
-          </p>
-          <div className="relative mx-auto mt-8 max-w-xl">
-            <label htmlFor="property-search" className="sr-only">
-              {t("Hero.search")}
-            </label>
-            <div className="relative">
-              <Search
-                className="text-brand-500 pointer-events-none absolute top-1/2 left-4 h-5 w-5
-                  -translate-y-1/2"
-                aria-hidden="true"
-              />
-              <input
-                id="property-search"
-                type="search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={t("Hero.search_text")}
-                autoComplete="off"
-                className="focus:ring-brand-300 min-h-[44px] w-full rounded-xl bg-white/95 py-3.5
-                  pr-12 pl-12 text-base text-gray-800 shadow-lg focus:ring-2 focus:outline-none
-                  dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
-                aria-label={t("Hero.search")}
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm("")}
-                  aria-label={t("Filters.Aria.remove_search")}
-                  className="absolute top-1/2 right-2 flex min-h-11 min-w-11 -translate-y-1/2
-                    items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100
-                    hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700
-                    dark:hover:text-white"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
+      <Hero headingId="listings-hero-heading" title={t("Hero.title")} subtitle={t("Hero.subtitle")}>
+        <div className="relative mx-auto mt-8 max-w-xl">
+          <label htmlFor="property-search" className="sr-only">
+            {t("Hero.search")}
+          </label>
+          <div className="relative">
+            <Search
+              className="text-brand-500 pointer-events-none absolute top-1/2 left-4 h-5 w-5
+                -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              id="property-search"
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder={t("Hero.search_text")}
+              autoComplete="off"
+              className="focus:ring-brand-300 min-h-[44px] w-full rounded-xl bg-white/95 py-3.5
+                pr-12 pl-12 text-base text-gray-800 shadow-lg focus:ring-2 focus:outline-none
+                dark:bg-gray-800 dark:text-white dark:placeholder-gray-400"
+              aria-label={t("Hero.search")}
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm("")}
+                aria-label={t("Filters.Aria.remove_search")}
+                className="absolute top-1/2 right-2 flex min-h-11 min-w-11 -translate-y-1/2
+                  items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100
+                  hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-700
+                  dark:hover:text-white"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
-      </header>
+      </Hero>
 
       {/* Filter & Sort Bar */}
-      <div
-        className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur
-          md:top-16 dark:border-gray-700 dark:bg-gray-900/95"
+      <section
+        className="sticky top-0 z-30 border-b border-gray-200 bg-white/50 shadow-sm backdrop-blur
+          md:top-16 dark:border-gray-700 dark:bg-gray-900/50"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
@@ -741,7 +726,7 @@ export default function ListingsContent({
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {/* Filters Modal */}
       {isModalOpen && (
@@ -1106,11 +1091,7 @@ export default function ListingsContent({
       )}
 
       {/* Results Area */}
-      <section
-        aria-labelledby="listings-results-heading"
-        className="border-y border-gray-100 bg-gray-50 py-12 md:py-20 dark:border-gray-700
-          dark:bg-gray-800"
-      >
+      <Section aria-labelledby="listings-results-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 id="listings-results-heading" className="sr-only">
             {t("Hero.title")}
@@ -1140,7 +1121,7 @@ export default function ListingsContent({
               {filteredProperties.map((property) => {
                 const type = property.type || "apartment";
                 const isHouse = type === "house";
-                const saleType = property.sale_type || t("Filters.for_sale");
+                const saleType = t("Filters.for_sale");
                 const price = property.price || 0;
                 const title = property.title || t("Fallback.property");
                 const city = property.city || t("Fallback.city");
@@ -1342,13 +1323,10 @@ export default function ListingsContent({
             </div>
           )}
         </div>
-      </section>
+      </Section>
 
       {/* Why Choose Us Section */}
-      <section
-        aria-labelledby="listings-why-heading"
-        className="bg-white py-12 md:py-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="listings-why-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
             <h2
@@ -1425,13 +1403,10 @@ export default function ListingsContent({
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* WhatsApp CTA Section */}
-      <section
-        aria-labelledby="listings-cta-heading"
-        className="bg-white pb-12 md:pb-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="listings-cta-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
             className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
@@ -1478,7 +1453,7 @@ export default function ListingsContent({
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

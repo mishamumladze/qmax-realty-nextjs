@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { siTelegram, siWhatsapp } from "simple-icons";
+import { Hero } from "@/components/ui/Hero";
+import { Section } from "@/components/ui/Section";
 
 export async function generateMetadata({
   params,
@@ -90,27 +92,13 @@ export default async function SocialsPage() {
 
   return (
     <main className="bg-white dark:bg-gray-900">
-      <section
-        aria-labelledby="socials-hero-heading"
-        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
-          bg-gradient-to-br text-white"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20">
-          <h1 id="socials-hero-heading" className="text-h1 mt-5 font-bold text-balance">
-            {t("Hero.title")}
-          </h1>
-          <p
-            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
-          >
-            {t("Hero.subtitle")}
-          </p>
-        </div>
-      </section>
+      <Hero
+        headingId="socials-hero-heading"
+        title={t("Hero.title")}
+        subtitle={t("Hero.subtitle")}
+      />
 
-      <section aria-labelledby="socials-grid-heading" className="bg-white dark:bg-gray-900">
+      <Section aria-labelledby="socials-grid-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <h2 id="socials-grid-heading" className="sr-only">
             {t("Hero.title")}
@@ -184,9 +172,9 @@ export default async function SocialsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="socials-contact-heading" className="bg-gray-50 dark:bg-gray-800">
+      <Section aria-labelledby="socials-contact-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 py-12 text-center sm:px-6 md:py-20">
           <h2
             id="socials-contact-heading"
@@ -240,9 +228,9 @@ export default async function SocialsPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section aria-labelledby="socials-newsletter-heading" className="bg-white dark:bg-gray-900">
+      <Section aria-labelledby="socials-newsletter-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <div
             className="border-brand-700 bg-brand-800 rounded-3xl border px-6 py-12 text-center
@@ -260,7 +248,7 @@ export default async function SocialsPage() {
             <NewsletterForm />
           </div>
         </div>
-      </section>
+      </Section>
     </main>
   );
 }

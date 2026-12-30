@@ -4,6 +4,8 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { CONTACT_INFO } from "@/config/contact";
 import { Button, PrimaryButton, SecondaryButton } from "@/components/ui/Buttons";
+import { Hero } from "@/components/ui/Hero";
+import { Section } from "@/components/ui/Section";
 import {
   Award,
   Building2,
@@ -57,32 +59,10 @@ export default async function AboutPage() {
   return (
     <>
       {/* Hero — brand gradient band */}
-      <section
-        aria-labelledby="about-hero-heading"
-        className="from-brand-700 via-brand-800 to-brand-800 relative overflow-hidden
-          bg-gradient-to-br text-white"
-      >
-        {/* decorative glows */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 md:py-20 lg:py-24">
-          <h1 id="about-hero-heading" className="text-h1 mt-5 font-bold text-balance">
-            {t("Hero.title")}
-          </h1>
-          <p
-            className="text-brand-50/90 mx-auto mt-4 max-w-2xl text-base leading-relaxed md:text-lg"
-          >
-            {t("Hero.subtitle")}
-          </p>
-        </div>
-      </section>
+      <Hero headingId="about-hero-heading" title={t("Hero.title")} subtitle={t("Hero.subtitle")} />
 
       {/* Our Story — white */}
-      <section
-        aria-labelledby="about-story-heading"
-        className="bg-white py-12 md:py-20 lg:py-24 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="about-story-heading" tone="1">
         <div
           className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2
             lg:gap-14"
@@ -165,14 +145,10 @@ export default async function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Stats — gray band, fixed 3-col */}
-      <section
-        aria-labelledby="about-stats-heading"
-        className="border-y border-gray-100 bg-gray-50 py-12 md:py-20 dark:border-gray-700
-          dark:bg-gray-800"
-      >
+      <Section aria-labelledby="about-stats-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <h2 id="about-stats-heading" className="sr-only">
             {`${t("Stats.years_excellence")} · ${t("Stats.properties_sold")} · ${t(
@@ -212,13 +188,10 @@ export default async function AboutPage() {
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* What We Do — white, 4-up on desktop */}
-      <section
-        aria-labelledby="about-services-heading"
-        className="bg-white py-12 md:py-20 lg:py-24 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="about-services-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
             <h2
@@ -263,14 +236,10 @@ export default async function AboutPage() {
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Why Choose Us — gray band, top-aligned icons */}
-      <section
-        aria-labelledby="about-why-heading"
-        className="border-y border-gray-100 bg-gray-50 py-12 md:py-20 lg:py-24 dark:border-gray-700
-          dark:bg-gray-800"
-      >
+      <Section aria-labelledby="about-why-heading" tone="2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
             <h2
@@ -322,13 +291,10 @@ export default async function AboutPage() {
             })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* CTA — dark brand-800 card, distinct from Hero gradient */}
-      <section
-        aria-labelledby="about-cta-heading"
-        className="bg-white py-12 md:py-20 dark:bg-gray-900"
-      >
+      <Section aria-labelledby="about-cta-heading" tone="1">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div
             className="border-brand-700 bg-brand-800 relative overflow-hidden rounded-3xl border
@@ -376,7 +342,7 @@ export default async function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }
